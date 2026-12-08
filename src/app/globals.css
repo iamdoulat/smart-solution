@@ -1,26 +1,187 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "MagistralBlackC";
+  src: url("/fonts/MagistralBlackC.ttf") format("truetype");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+.font-magistral {
+  font-family: "MagistralBlackC", var(--font-jakarta), sans-serif;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f8faf7;
+  --foreground: #1f2428;
+  --brand-green: #86bc42;
+  --brand-green-dark: #6fa031;
+  --brand-charcoal: #313131;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --color-brand: #86bc42;
+  --color-brand-dark: #6fa031;
+  --color-charcoal: #313131;
+  --font-sans: var(--font-jakarta);
+  --font-serif: var(--font-editorial);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+.wp-content h1,
+.wp-content h2,
+.wp-content h3 {
+  font-weight: 700;
+  color: #1f2428;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.wp-content p {
+  margin-bottom: 0.875rem;
+  line-height: 1.7;
+  color: #4b5563;
+}
+
+.wp-content ul,
+.wp-content ol {
+  margin-left: 1.5rem;
+  margin-bottom: 1rem;
+  list-style: disc;
+  color: #4b5563;
+}
+
+@keyframes brandLightSweep {
+  0% {
+    background-position: 120% 0;
+  }
+  100% {
+    background-position: -120% 0;
+  }
+}
+
+@keyframes brandAmbientGlow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 10px rgba(26, 93, 167, 0.55))
+      drop-shadow(0 0 22px rgba(78, 161, 247, 0.3));
+  }
+  50% {
+    filter: drop-shadow(0 0 16px rgba(78, 161, 247, 0.8))
+      drop-shadow(0 0 32px rgba(134, 188, 66, 0.45));
+  }
+}
+
+.smart-solution-lit {
+  background-image: linear-gradient(
+    110deg,
+    #1a5da7 0%,
+    #1a5da7 36%,
+    #68b5ff 46%,
+    #ffffff 50%,
+    #a5e858 54%,
+    #1a5da7 64%,
+    #1a5da7 100%
+  );
+  background-size: 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation:
+    brandLightSweep 3.2s linear infinite,
+    brandAmbientGlow 2.8s ease-in-out infinite;
+}
+
+@keyframes iconDrive {
+  0%,
+  100% {
+    transform: translateX(-2px);
+  }
+  50% {
+    transform: translateX(3px);
+  }
+}
+
+@keyframes iconPulseFloat {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.1) rotate(-6deg);
+  }
+}
+
+@keyframes iconFloatShine {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes iconRingWave {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  20% {
+    transform: rotate(-10deg);
+  }
+  40% {
+    transform: rotate(10deg);
+  }
+  60% {
+    transform: rotate(-6deg);
+  }
+  80% {
+    transform: rotate(5deg);
+  }
+}
+
+.icon-drive {
+  animation: iconDrive 2.2s ease-in-out infinite;
+}
+
+.icon-savings {
+  animation: iconPulseFloat 2.6s ease-in-out infinite;
+}
+
+.icon-quality {
+  animation: iconFloatShine 2.4s ease-in-out infinite;
+}
+
+.icon-support {
+  animation: iconRingWave 2.8s ease-in-out infinite;
+}
+
+@keyframes marqueeRTL {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.category-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeRTL 32s linear infinite;
+  will-change: transform;
+}
+
+.category-marquee-wrapper:hover .category-marquee-track {
+  animation-play-state: paused;
 }
