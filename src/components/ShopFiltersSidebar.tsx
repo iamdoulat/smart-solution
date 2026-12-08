@@ -41,6 +41,7 @@ export function ShopFiltersSidebar({
   const [openAvail, setOpenAvail] = useState(true);
   const [openRating, setOpenRating] = useState(true);
   const [openCats, setOpenCats] = useState(true);
+  const [openBrands, setOpenBrands] = useState(true);
 
   const activeCategoryName =
     categories.find(
@@ -314,7 +315,7 @@ export function ShopFiltersSidebar({
             onClick={() => setOpenCats((v) => !v)}
             className="flex w-full items-center justify-between text-xs font-extrabold tracking-wider text-[#121619] uppercase"
           >
-            <span>Categories &amp; Brands</span>
+            <span>Categories</span>
             {openCats ? (
               <ChevronUp className="h-4 w-4 text-gray-500" />
             ) : (
@@ -355,6 +356,65 @@ export function ShopFiltersSidebar({
                           {cat.count}
                         </span>
                       )}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </div>
+
+        {/* BRANDS Section */}
+        <div className="pt-4">
+          <button
+            type="button"
+            onClick={() => setOpenBrands((v) => !v)}
+            className="flex w-full items-center justify-between text-xs font-extrabold tracking-wider text-[#121619] uppercase"
+          >
+            <span>Brands</span>
+            {openBrands ? (
+              <ChevronUp className="h-4 w-4 text-gray-500" />
+            ) : (
+              <ChevronDown className="h-4 w-4 text-gray-500" />
+            )}
+          </button>
+
+          {openBrands && (
+            <ul className="mt-3 space-y-1 text-xs">
+              {[
+                "JUKI",
+                "YAMATO",
+                "EFATECH",
+                "NAOMOTO",
+                "WEISHI",
+                "HASHIMA",
+                "EASTMAN",
+                "RACING",
+                "SIRUBA",
+                "MERROW",
+                "SUPREME",
+                "HO-HSING",
+                "INVENTEX",
+                "CNDING",
+                "GBOS LASER",
+                "MKJ",
+                "NISHO",
+                "SICAMA",
+                "GOANG LIH",
+              ].map((brand) => {
+                const isActive =
+                  activeSearch.trim().toUpperCase() === brand.toUpperCase();
+                return (
+                  <li key={brand}>
+                    <Link
+                      href={`/shop?search=${encodeURIComponent(brand)}`}
+                      className={`block rounded-xl px-3 py-2 transition-colors ${
+                        isActive
+                          ? "bg-gradient-to-r from-[#1A5DA7]/10 to-[#86bc42]/15 font-bold text-[#1A5DA7]"
+                          : "text-gray-700 hover:bg-gray-50"
+                      }`}
+                    >
+                      {brand}
                     </Link>
                   </li>
                 );
