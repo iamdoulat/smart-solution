@@ -377,7 +377,7 @@ export async function getCategories(): Promise<ProductCategory[]> {
   try {
     if (hasWcRestKeys()) {
       const res = await fetch(
-        `${WP_URL}/wp-json/wc/v3/products/categories?per_page=50&hide_empty=true`,
+        `${WP_URL}/wp-json/wc/v3/products/categories?per_page=100&hide_empty=false`,
         {
           headers: { ...getWcAuthHeaders(), Accept: "application/json" },
         }
