@@ -88,7 +88,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body
         suppressHydrationWarning
-        className="flex min-h-full flex-col bg-[#f8faf7] text-[#1f2428]"
+        className="flex min-h-full flex-col overflow-x-hidden bg-[#f8faf7] text-[#1f2428]"
       >
         <WishlistProvider>
           <CartProvider>

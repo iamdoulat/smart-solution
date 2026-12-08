@@ -17,7 +17,24 @@ export function TawkToWidget() {
     if (!propertyId || !widgetId) return;
     if (document.getElementById("tawkto-script")) return;
 
-    window.Tawk_API = window.Tawk_API || {};
+    const isMobile = window.innerWidth < 768;
+    window.Tawk_API = {
+      ...(window.Tawk_API || {}),
+      customStyle: {
+        visibility: {
+          desktop: {
+            position: "br",
+            xOffset: 20,
+            yOffset: 20,
+          },
+          mobile: {
+            position: "br",
+            xOffset: 14,
+            yOffset: isMobile ? 96 : 20,
+          },
+        },
+      },
+    };
     window.Tawk_LoadStart = new Date();
 
     const script = document.createElement("script");

@@ -44,13 +44,13 @@ export function HomeHero() {
 
             <div className="relative">
               {/* Centered Eyebrow */}
-              <div className="flex items-center justify-center gap-3">
-                <span className="h-px w-8 bg-gradient-to-r from-transparent to-[#86bc42]/70 sm:w-12" />
-                <span className="inline-flex items-center gap-2 rounded-full border border-[#86bc42]/30 bg-[#86bc42]/10 px-3.5 py-1 text-[11px] font-bold tracking-[0.2em] text-[#b5e877] uppercase">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#86bc42]" />
+              <div className="flex items-center justify-center gap-2 sm:gap-3">
+                <span className="h-px w-6 bg-gradient-to-r from-transparent to-[#86bc42]/70 sm:w-12" />
+                <span className="inline-flex items-center justify-center gap-2 rounded-full border border-[#86bc42]/30 bg-[#86bc42]/10 px-3 py-1 text-center text-[10px] font-bold tracking-[0.16em] whitespace-nowrap text-[#b5e877] uppercase sm:px-3.5 sm:text-[11px] sm:tracking-[0.2em]">
+                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#86bc42]" />
                   <span>Smart Solution Bangladesh</span>
                 </span>
-                <span className="h-px w-8 bg-gradient-to-l from-transparent to-[#86bc42]/70 sm:w-12" />
+                <span className="h-px w-6 bg-gradient-to-l from-transparent to-[#86bc42]/70 sm:w-12" />
               </div>
 
               {/* Centered Stylish Single-Line Heading */}

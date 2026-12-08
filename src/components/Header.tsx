@@ -49,6 +49,14 @@ export function Header({ categories }: HeaderProps) {
   const [searchDropdownOpen, setSearchDropdownOpen] = useState(false);
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [topBarIdx, setTopBarIdx] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setTopBarIdx((prev) => (prev + 1) % 3);
+    }, 3000);
+    return () => clearInterval(timer);
+  }, []);
   const [catOpen, setCatOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
 
@@ -137,8 +145,41 @@ export function Header({ categories }: HeaderProps) {
 
       {/* Top Utility Bar (scrolls away when scrolling down) */}
       <div className="bg-[#0b0e11] text-[11px] text-gray-300 sm:text-xs">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2">
-          <div className="flex flex-wrap items-center gap-3.5 sm:gap-5">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2 sm:px-4">
+          {/* Mobile animated single-item ticker */}
+          <div className="flex min-w-0 flex-1 items-center sm:hidden">
+            {topBarIdx === 0 && (
+              <a
+                href="tel:+8809696046320"
+                className="flex items-center gap-1.5 truncate text-[11px] transition-opacity duration-300 hover:text-[#9be04a]"
+              >
+                <Phone className="h-3.5 w-3.5 shrink-0 text-[#86bc42]" />
+                <span>+880-9696-046320</span>
+              </a>
+            )}
+            {topBarIdx === 1 && (
+              <a
+                href="https://wa.me/8801777798986"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1.5 truncate text-[11px] transition-opacity duration-300 hover:text-[#25D366]"
+              >
+                <span className="font-semibold text-[#25D366]">WhatsApp:</span>
+                <span>+880 177 779 8986</span>
+              </a>
+            )}
+            {topBarIdx === 2 && (
+              <a
+                href="mailto:info@smartsolution-bd.com"
+                className="flex items-center gap-1.5 truncate text-[11px] transition-opacity duration-300 hover:text-[#9be04a]"
+              >
+                <Mail className="h-3.5 w-3.5 shrink-0 text-[#5fa4ef]" />
+                <span className="truncate">info@smartsolution-bd.com</span>
+              </a>
+            )}
+          </div>
+
+          <div className="hidden flex-wrap items-center gap-3.5 sm:flex sm:gap-5">
             <a
               href="tel:+8809696046320"
               className="flex items-center gap-1.5 transition-colors hover:text-[#9be04a]"
@@ -209,11 +250,11 @@ export function Header({ categories }: HeaderProps) {
       <header className="sticky top-0 z-40 border-b border-white/10 bg-[#121619] text-white shadow-[0_10px_30px_rgba(0,0,0,0.45)]">
         {/* Main Header */}
         <div className="relative bg-gradient-to-r from-[#121619] via-[#171d22] to-[#121619]">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:gap-5">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2.5 sm:gap-5 sm:px-4 sm:py-3">
           {/* Brand Logo */}
           <Link
             href="/"
-            className="flex shrink-0 items-center transition-transform hover:scale-[1.01]"
+            className="flex min-w-0 flex-1 items-center transition-transform hover:scale-[1.01] md:flex-none"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -221,7 +262,7 @@ export function Header({ categories }: HeaderProps) {
               alt="Smart Solution - Industrial Sewing Machine and Spare Parts Supplier in Bangladesh"
               width={730}
               height={130}
-              className="h-10 w-auto object-contain sm:h-11"
+              className="h-auto max-h-11 w-full max-w-[230px] object-contain object-left sm:h-11 sm:w-auto sm:max-w-none"
             />
           </Link>
 
@@ -384,7 +425,7 @@ export function Header({ categories }: HeaderProps) {
 
             {/* User Account Dropdown */}
             <div
-              className="relative"
+              className="relative hidden md:block"
               onMouseEnter={() => setAccountOpen(true)}
               onMouseLeave={() => setAccountOpen(false)}
             >

@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Heart, Home, LayoutGrid, ShoppingCart, User } from "lucide-react";
@@ -11,41 +12,52 @@ export function MobileBottomNav() {
   const { cart } = useCart();
   const totalItems = cart?.items_count ?? 0;
   const { items: wishlistItems } = useWishlist();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const isShop = pathname.startsWith("/shop") || pathname.startsWith("/product");
+  const isCart = pathname.startsWith("/cart") || pathname.startsWith("/checkout");
+  const isWishlist = pathname.startsWith("/wishlist");
+  const isAccount = pathname.startsWith("/account");
+  const isHome = pathname === "/" || (!isShop && !isCart && !isWishlist && !isAccount);
 
   const navItems = [
     {
       label: "Home",
       href: "/",
       icon: Home,
-      isActive: pathname === "/",
+      isActive: isHome,
       badge: 0,
     },
     {
       label: "Shop",
       href: "/shop",
       icon: LayoutGrid,
-      isActive: pathname.startsWith("/shop") || pathname.startsWith("/product"),
+      isActive: isShop,
       badge: 0,
     },
     {
       label: "Cart",
       href: "/cart",
       icon: ShoppingCart,
-      isActive: pathname.startsWith("/cart") || pathname.startsWith("/checkout"),
+      isActive: isCart,
       badge: totalItems,
     },
     {
       label: "Wishlist",
       href: "/wishlist",
       icon: Heart,
-      isActive: pathname.startsWith("/wishlist"),
+      isActive: isWishlist,
       badge: wishlistItems.length,
     },
     {
       label: "Account",
       href: "/account",
       icon: User,
-      isActive: pathname.startsWith("/account"),
+      isActive: isAccount,
       badge: 0,
     },
   ];
@@ -72,7 +84,7 @@ export function MobileBottomNav() {
                 }`}
               >
                 <Icon className="h-5 w-5" strokeWidth={item.isActive ? 2.25 : 1.9} />
-                {item.badge > 0 && (
+                {mounted && item.badge > 0 && (
                   <span
                     className={`absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[10px] font-bold shadow-sm transition-transform duration-300 ${
                       item.isActive

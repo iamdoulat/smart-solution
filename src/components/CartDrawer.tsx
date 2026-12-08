@@ -22,44 +22,53 @@ export function CartDrawer() {
   const totalPrice = parseStoreMinorPrice(cart?.totals?.total_price, minorUnit);
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end">
+    <div className="fixed inset-0 z-[60] flex justify-end">
       <div
-        className="fixed inset-0 bg-black/50 backdrop-blur-xs transition-opacity"
+        className="fixed inset-0 bg-[#0b0e11]/65 backdrop-blur-sm transition-opacity"
         onClick={closeDrawer}
       />
-      <aside className="relative z-10 flex h-full w-full max-w-md flex-col bg-white shadow-2xl">
-        <div className="flex items-center justify-between border-b border-gray-200 px-5 py-4">
+      <aside className="relative z-10 flex h-full w-full flex-col bg-[#f8faf7] shadow-2xl sm:max-w-md">
+        {/* Top brand accent */}
+        <div className="h-[2px] w-full bg-gradient-to-r from-[#1A5DA7] via-[#86bc42] to-[#1A5DA7]" />
+
+        {/* Dark Header matching site theme */}
+        <div className="flex items-center justify-between bg-gradient-to-r from-[#121619] via-[#171d22] to-[#121619] px-4 py-4 text-white sm:px-5">
           <div className="flex items-center gap-2.5">
-            <ShoppingBag className="h-5 w-5 text-[#86bc42]" />
-            <h2 className="text-lg font-bold text-gray-900">
-              Shopping Cart ({cart?.items_count ?? 0})
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#86bc42]/15 text-[#86bc42]">
+              <ShoppingBag className="h-4 w-4" />
+            </span>
+            <h2 className="text-base font-bold tracking-tight sm:text-lg">
+              Shopping Cart
             </h2>
+            <span className="rounded-full bg-[#86bc42] px-2 py-0.5 text-xs font-extrabold text-[#0f1316]">
+              {cart?.items_count ?? 0}
+            </span>
           </div>
           <button
             onClick={closeDrawer}
             aria-label="Close cart"
-            className="rounded-lg p-1.5 text-gray-500 hover:bg-gray-100 hover:text-gray-900"
+            className="rounded-lg border border-white/10 bg-white/5 p-1.5 text-gray-300 transition-colors hover:border-[#86bc42]/50 hover:bg-white/10 hover:text-white"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto px-5 py-4">
+        <div className="flex-1 overflow-y-auto px-4 py-4 sm:px-5">
           {items.length === 0 ? (
             <div className="flex h-full flex-col items-center justify-center text-center">
-              <div className="mb-4 rounded-full bg-gray-100 p-4">
-                <ShoppingBag className="h-8 w-8 text-gray-400" />
+              <div className="mb-4 rounded-2xl border border-[#86bc42]/25 bg-white p-5 shadow-xs">
+                <ShoppingBag className="h-9 w-9 text-[#1a5da7]" />
               </div>
-              <p className="text-base font-semibold text-gray-800">
+              <p className="text-base font-bold text-[#121619]">
                 Your cart is empty
               </p>
-              <p className="mt-1 text-sm text-gray-500">
-                Browse our industrial sewing machines and spare parts.
+              <p className="mt-1 max-w-xs text-xs leading-relaxed text-gray-500 sm:text-sm">
+                Browse our industrial sewing machines, servo motors, and genuine OEM spare parts.
               </p>
               <Link
                 href="/shop"
                 onClick={closeDrawer}
-                className="mt-5 rounded-lg bg-[#86bc42] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#6fa031]"
+                className="mt-5 rounded-xl bg-gradient-to-r from-[#1a5da7] to-[#86bc42] px-6 py-2.5 text-sm font-bold text-white shadow-md transition-transform hover:scale-[1.02]"
               >
                 Explore Products
               </Link>
