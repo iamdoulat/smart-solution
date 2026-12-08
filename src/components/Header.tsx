@@ -222,12 +222,6 @@ export function Header({ categories }: HeaderProps) {
               <span>Track Order</span>
             </Link>
             <Link
-              href="/page/service-support"
-              className="hidden transition-colors hover:text-white sm:inline"
-            >
-              Service &amp; Support
-            </Link>
-            <Link
               href="/page/faq"
               className="hidden transition-colors hover:text-white md:inline"
             >
@@ -591,10 +585,10 @@ export function Header({ categories }: HeaderProps) {
               Shop
             </Link>
             <Link
-              href="/page/services"
+              href="/page/service-support"
               className="py-2.5 transition-colors hover:text-[#9be04a]"
             >
-              Services
+              Service &amp; Support
             </Link>
             <Link
               href="/page/about-us"
@@ -710,11 +704,11 @@ export function Header({ categories }: HeaderProps) {
               YAMATO Spare Parts
             </Link>
             <Link
-              href="/page/services"
+              href="/page/service-support"
               onClick={() => setMobileMenuOpen(false)}
               className="rounded-lg px-2.5 py-2 hover:bg-white/5"
             >
-              Services
+              Service &amp; Support
             </Link>
             <Link
               href="/page/about-us"

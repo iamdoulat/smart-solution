@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import {
   Geist_Mono,
   Playfair_Display,
@@ -13,6 +13,7 @@ import { Footer } from "@/components/Footer";
 import { CartDrawer } from "@/components/CartDrawer";
 import { TawkToWidget } from "@/components/TawkToWidget";
 import { MobileBottomNav } from "@/components/MobileBottomNav";
+import { PwaRegister } from "@/components/PwaRegister";
 import { getCategories } from "@/lib/woocommerce";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -33,8 +34,22 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+export const viewport: Viewport = {
+  themeColor: "#121619",
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://smartsolution-bd.com"),
+  applicationName: "SMART",
+  appleWebApp: {
+    capable: true,
+    title: "SMART",
+    statusBarStyle: "black-translucent",
+  },
+  icons: {
+    icon: "/icons/icon-192x192.png",
+    apple: "/apple-touch-icon.png",
+  },
   title: {
     default:
       "Smart Solution | Industrial Sewing Machine and Spare Parts Supplier in Bangladesh.",
@@ -100,6 +115,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
               <MobileBottomNav />
             </Suspense>
             <TawkToWidget />
+            <PwaRegister />
           </CartProvider>
         </WishlistProvider>
       </body>
