@@ -14,9 +14,9 @@ export function Footer() {
       {/* Top Gradient Accent Hairline */}
       <div className="h-[2px] w-full bg-gradient-to-r from-[#1A5DA7] via-[#86bc42] to-[#1A5DA7]" />
 
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 py-12 sm:grid-cols-2 lg:grid-cols-12">
+      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-8 px-4 py-12 lg:grid-cols-12 lg:gap-10">
         {/* Brand, App Badges & Socials */}
-        <div className="lg:col-span-4">
+        <div className="col-span-2 lg:col-span-4">
           <Link
             href="/"
             className="inline-flex items-center transition-transform hover:scale-[1.01]"
@@ -234,7 +234,7 @@ export function Footer() {
         </div>
 
         {/* Reach Us */}
-        <div className="lg:col-span-3">
+        <div className="col-span-2 lg:col-span-3">
           <h3 className="mb-4 text-xs font-extrabold tracking-wider text-[#9be04a] uppercase">
             Reach Us
           </h3>

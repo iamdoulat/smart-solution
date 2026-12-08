@@ -72,8 +72,10 @@ const FEATURED_BRAND_LOGOS = [
 ];
 
 export const metadata: Metadata = {
-  title:
-    "Home - Smart Solution | Industrial Sewing Machine and Spare Parts Supplier in Bangladesh.",
+  title: {
+    absolute:
+      "Smart Solution | Industrial Sewing Machine and Spare Parts Supplier in Bangladesh.",
+  },
   description:
     "We are able to supply all kinds of sewing machines and original Spare Parts including YAMATO, JUKI, INVENTEX CAD/CAM, MERROW, SUPREME, HASHIMA, EFATECH, Jam International, CNDING, GBOS LASER, MKJ, HO-HSING, WEISHI, NISHO, RACING, SIRUBA, EASTMAN, NAOMOTO, SICAMA, GOANG LIH in Bangladesh.",
   alternates: {

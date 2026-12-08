@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import {
   Geist_Mono,
@@ -11,6 +12,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { CartDrawer } from "@/components/CartDrawer";
 import { TawkToWidget } from "@/components/TawkToWidget";
+import { MobileBottomNav } from "@/components/MobileBottomNav";
 import { getCategories } from "@/lib/woocommerce";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -35,7 +37,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://smartsolution-bd.com"),
   title: {
     default:
-      "Home - Smart Solution | Industrial Sewing Machine and Spare Parts Supplier in Bangladesh.",
+      "Smart Solution | Industrial Sewing Machine and Spare Parts Supplier in Bangladesh.",
     template:
       "%s - Smart Solution | Industrial Sewing Machine and Spare Parts Supplier in Bangladesh.",
   },
@@ -92,8 +94,11 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           <CartProvider>
             <Header categories={categories} />
             <CartDrawer />
-            <main className="flex-1">{children}</main>
+            <main className="flex-1 pb-20 md:pb-0">{children}</main>
             <Footer />
+            <Suspense fallback={null}>
+              <MobileBottomNav />
+            </Suspense>
             <TawkToWidget />
           </CartProvider>
         </WishlistProvider>
